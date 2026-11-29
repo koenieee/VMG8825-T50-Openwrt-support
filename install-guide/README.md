@@ -656,7 +656,10 @@ See `tools/README.md` for details. This per-unit path is hardware-confirmed:
 a tester with shifted caldata ran these scripts on their full-flash backup and
 got the same offsets and a byte-identical `.dtsi` to the one they had already
 hand-made and were running (stable ~24h). A generic signature-scan-at-boot that
-would avoid the rebuild entirely is still open.
+avoids the rebuild entirely is now shipped on-device (`vmg8825-wifi-caldata`,
+run automatically via the ieee80211 hotplug hook on first boot) — see the
+"Automatic Resolution (On Device)" note at the start of this section. The
+manual `.dtsi` rebuild below remains available as a static alternative.
 
 ## 9. Secure WiFi
 

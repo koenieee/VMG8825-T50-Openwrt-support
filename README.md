@@ -338,11 +338,15 @@ This port boots, routes at line rate and upgrades itself, but it is not
 "finished". Roughly in priority order, and all of it is work somebody
 with a T50 — or a sibling EN751627 board — can pick up:
 
-- **A second board.** Everything here comes from one unit. The port
-  order, the two MT7615 cards' calibration, the `0x1900` PHY calibration
-  value and the `0xff48` board-info MAC offset are all "true on this
-  board"; a second one either confirms them or finds the strap the
-  driver should be reading instead.
+- **Independent confirmation of the per-board straps.** Several people
+  have now installed successfully on their own units (issues #1, #2, #3
+  and #8), across different `zloader` builds, so the port order and the
+  core install path are confirmed well beyond this one board. The
+  shifted wifi-caldata offset in particular turned out to be real on
+  more than one unit — which is what prompted the on-device auto-scanner.
+  Still unconfirmed elsewhere: the `0x1900` PHY calibration value and the
+  `0xff48` board-info MAC offset; a dump from another board either
+  confirms them or finds the strap the driver should be reading instead.
 - **General stability soak-testing.** Nothing has been run for days
   under load. Reboot loops, overlay behaviour when the filesystem fills,
   and WiFi throughput over time are all unverified.

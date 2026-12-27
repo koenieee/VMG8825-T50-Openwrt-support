@@ -25,7 +25,7 @@ OUT="${OUT:-$REPO/out}"
 JOBS="${JOBS:-$(nproc)}"
 # The OpenWrt commit everything here was tested against (README.md,
 # "Hardware"). Override to try a newer one; expect some drift.
-OPENWRT_REF="${OPENWRT_REF:-928cd26bd938b8ac46b79e14f5f9f4b1d772abe8}"
+OPENWRT_REF="${OPENWRT_REF:-1e7005674ee9c266bdf60dc05e3ecbd083845e27}"
 BIN="$REPO/openwrt/bin/targets/econet/en751627"
 P=openwrt-econet-en751627-zyxel_vmg8825-t50
 

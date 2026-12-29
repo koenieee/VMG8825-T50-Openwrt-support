@@ -11,45 +11,34 @@ the shipped `era-signed.bin` (the two are only consistent when produced
 together; keeping a mismatched pair around is actively misleading).
 Build your own `.trx` from source if you want one — see below.
 
-> **All images were rebuilt 2026-10-18** from the current tree, with
-> `tools/build-firmware.sh`. Against the 2026-09-21 images that were
-> flashed and tested on hardware, the kernel is **byte-for-byte
-> identical** (compared inside the era images). The rootfs differs only
-> in three new scripts plus their package metadata:
-> `/etc/uci-defaults/08_drop-missing-target-feed` (no more apk 404),
-> `/sbin/vmg8825-format-overlay` (install §6a without the `.bin`) and
-> `/sbin/vmg8825-backup-flash` (install §5 in one command). Also,
-> `modules.builtin` now lists the watchdog driver, which was already in
-> the kernel. These exact files have not been booted on hardware
-> themselves. If one misbehaves, the 2026-09-21 images are in git history
-> (`git log -- firmware/`). Check your download with
-> `sha256sum -c SHA256SUMS` in this directory, or run `tools/preflight.sh`.
+> **All images were rebuilt 2026-12-29** with `tools/build-firmware.sh`
+> on OpenWrt `1e70056` (kernel 6.18.68). **Update if you run an older
+> image:** those contain a uhttpd bug that lets anyone who can reach the
+> web interface become root without logging in
+> ([GHSA-788h-w5m4-j5xv](https://github.com/openwrt/uhttpd/security/advisories/GHSA-788h-w5m4-j5xv)).
+> The fixed uhttpd (2026.11.05) is in these images.
+>
+> `vmg8825-t50-era-signed-locked.bin` was flashed over the network with
+> `sysupgrade` and booted on hardware: settings kept, LuCI, both WiFi
+> bands (20 dBm) and three of the five ports at 1 Gbit/s. Not re-tested
+> on this version: the other two ports, NAT hardware offload and USB
+> storage. `era-signed.bin` has the same kernel and rootfs checksums; it
+> and the RAM-boot kernel have not been booted themselves. Verify
+> downloads with `sha256sum -c SHA256SUMS`; `tools/preflight.sh` does it
+> too.
 
 - `vmg8825-t50-era-signed.bin` — the OpenWrt build, wrapped in the
   era-0x174 header this board's zloader expects, ready to flash to MAIN.
-  **Rebuilt 2026-09-21** with LuCI, SFTP (`openssh-sftp-server`), USB
-  storage (`kmod-usb-storage`/`block-mount`/ext4+vfat+nls), `base64`,
-  and the 448 MB RAM devicetree mapping now included by default. This
-  exact header wrapping wasn't itself re-flashed this round, but its
-  rootfs and kernel are byte-for-byte identical (same
-  `kernelChksum`/`rootfsChksum` in the era header) to
-  `era-signed-locked.bin` below, which *was* flash-tested and confirmed
-  on real hardware with this same package set — full boot, `apk info -e`
-  confirms all six new packages, `base64`/`sftp-server`/`lsusb` all
-  work, `MemTotal: 443152 kB`. WAN (ETHWAN) should also work but its
-  last fix was never re-tested after flashing (see `NEXT_STEPS.md`'s
-  Ethernet section) — whether this exact file was built before or after
-  that fix is not tracked; rebuild fresh (below) if you specifically
-  need to test WAN. Both WiFi APs come up enabled on the
+  Includes LuCI, SFTP (`openssh-sftp-server`), USB storage
+  (`kmod-usb-storage`/`block-mount`/ext4+vfat+nls), `base64` and the
+  448 MB RAM devicetree mapping. Both WiFi APs come up enabled on the
   OpenWrt defaults (SSID `OpenWrt`, no encryption) so the board is
   reachable without a serial cable — set an SSID and a passphrase before
   using it. No network name or passphrase is baked into the image.
 - `vmg8825-t50-era-signed-locked.bin` — same rootfs/kernel as
   `era-signed.bin`, wrapped for the bootloader-locked (patched mtd0)
-  boot path instead of plain MAIN. **Confirmed working on hardware**
-  2026-09-20: this exact file was flashed and booted via
-  `bldr-patch/dev_flash_cycle.py` — clean boot, flag stayed at 0, all
-  new packages and the RAM bump verified live (see above).
+  boot path instead of plain MAIN. **This exact
+  file was flashed and booted on hardware** on 2026-12-29 (see above).
 - `vmg8825-t50-initramfs-kernel.bin` — a full OpenWrt kernel+rootfs that
   boots straight from RAM via `bldr-patch/netboot.py`, no flash writes
   at all. See `install-guide/README.md` §4. Useful for trying WiFi/LAN/

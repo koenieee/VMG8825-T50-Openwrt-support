@@ -254,7 +254,7 @@ module for a different smart-plug API.
 |-----------|--------|
 | SoC | EcoNet **EN7516** (EN751627 family), MIPS **1004Kc**, 2x900 MHz, big-endian |
 | OpenWrt target | `econet` / subtarget **`en751627`** |
-| Tested against | OpenWrt `main` @ [`928cd26`](https://github.com/openwrt/openwrt/commit/928cd26bd938b8ac46b79e14f5f9f4b1d772abe8) (2026-09-17), kernel **6.18** — `openwrt/` is a submodule tracking `main`, which moves; `git checkout 928cd26` in `openwrt/` to reproduce the exact tested combination, or use it as a starting point and expect some drift on a newer checkout |
+| Tested against | OpenWrt `main` @ [`1e70056`](https://github.com/openwrt/openwrt/commit/1e7005674ee9c266bdf60dc05e3ecbd083845e27) (2026-12-26), kernel **6.18.68** — `openwrt/` is a submodule tracking `main`, which moves; `git checkout 1e70056` in `openwrt/` to reproduce the exact tested combination, or use it as a starting point and expect some drift on a newer checkout |
 | RAM | 512 MB DDR3 (devicetree maps 448 MB; confirmed booting, `MemTotal: 443152 kB`) |
 | Flash | **SPI NAND** Winbond **W25M02GV**, 256 MiB, SLC, page 2048 / OOB 64 |
 | Switch/ethernet | Integrated in SoC, 1xWAN + 4xLAN gigabit — all five via the in-tree `mediatek,mt7530` DSA driver, each socket confirmed with a cable and forwarding 937 Mbit/s through the PPE. `gmac1`/`eth1` (out-of-tree `econet-eth`) is unused dead hardware on this board |

@@ -45,6 +45,32 @@ if [ ! -f "$REPO/openwrt/Makefile" ]; then
 	git -C "$REPO/openwrt" checkout -q "$OPENWRT_REF"
 fi
 
+# An openwrt/ left over from an earlier build stays at its old commit: the
+# block above only fills an empty one. Building the new overlay on top of it
+# would fail, or quietly ship the old packages, security holes included.
+# Skipped when git cannot answer (the macOS container copy has no .git).
+if [ -e "$REPO/openwrt/.git" ]; then
+	have="$(git -C "$REPO/openwrt" rev-parse HEAD 2>/dev/null || true)"
+	want="$(git -C "$REPO/openwrt" rev-parse --verify -q "$OPENWRT_REF^{commit}" 2>/dev/null || true)"
+	if [ -n "$have" ] && [ "$have" != "$want" ]; then
+		cat >&2 <<EOF
+build-firmware: openwrt/ is at $have,
+but this version of the port needs $OPENWRT_REF.
+
+To move it (this DISCARDS your own edits inside openwrt/; the overlay is
+copied in again by this script):
+
+  git -C openwrt fetch --depth 1 https://github.com/openwrt/openwrt.git $OPENWRT_REF
+  git -C openwrt checkout -f --detach $OPENWRT_REF
+  rm -rf openwrt/version openwrt/feeds openwrt/package/feeds
+
+then run this script again. To build the commit you have on purpose:
+  OPENWRT_REF=$have tools/build-firmware.sh
+EOF
+		exit 1
+	fi
+fi
+
 # --- overlay -----------------------------------------------------------
 step "copying openwrt-overlay/ into openwrt/"
 "$REPO/tools/sync-overlay.sh" push >/dev/null
